@@ -1,0 +1,26 @@
+{% extends "layout.html"%} 
+
+{% block title %} 
+Tweets 
+{% endblock %}
+
+{% block content %} 
+
+<h1 class="text-center mt-4">Welcome to TweetApp</h1>
+
+<h2>
+    {% if form.instance.ok %}
+    Edit Tweet
+    {% else %}
+    Create tweet 
+    {% endif %}
+</h2>
+
+    <form method="post" enctype="multipart/form-data" class="form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-warning" type="submit">Submit</button>
+    </form>
+    <a class="mt-4" href="{% url 'tweet_list' %}">Back to tweets</a>
+
+{% endblock %} 
